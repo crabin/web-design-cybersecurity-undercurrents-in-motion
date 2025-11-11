@@ -49,7 +49,7 @@ python -m http.server 8000
 python -m SimpleHTTPServer 8000
 ```
 
-然后在浏览器中访问：`http://localhost:8000/03.html`
+然后在浏览器中访问：`http://localhost:8000`
 
 ## 方法2：使用 Node.js 的 http-server
 
@@ -63,5 +63,5 @@ npm install -g http-server
 http-server -p 8000
 ```
 
-然后在浏览器中访问：`http://localhost:8000/03.html`
+然后在浏览器中访问：`http://localhost:8000`
 
