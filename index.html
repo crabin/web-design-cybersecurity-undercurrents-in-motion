@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber World Atlas - 网络攻防可视化</title>
+    <link rel="stylesheet" href="03.css">
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+
+    <div class="phase-indicator">
+        <div id="title">Cyber World Atlas: Attack & Defense Trajectories</div>
+        <div id="phase">Phase 1: Global Pulse</div>
+        <div class="stage-slider">
+            <div class="stage-track">
+                <div class="stage-dot" data-stage="1">
+                    <span class="stage-number">1</span>
+                    <span class="stage-label">Global Pulse</span>
+                </div>
+                <div class="stage-dot" data-stage="2">
+                    <span class="stage-number">2</span>
+                    <span class="stage-label">Red Infiltration</span>
+                </div>
+                <div class="stage-dot" data-stage="3">
+                    <span class="stage-number">3</span>
+                    <span class="stage-label">Blue Defense</span>
+                </div>
+                <div class="stage-dot" data-stage="4">
+                    <span class="stage-number">4</span>
+                    <span class="stage-label">New Order</span>
+                </div>
+            </div>
+            <div class="stage-indicator" id="stage-indicator"></div>
+            <div class="stage-progress-line" id="stage-progress-line"></div>
+        </div>
+    </div>
+
+    <div class="performance-indicator" id="performance-indicator">
+        <div>Performance: <span id="perf-mode">High</span></div>
+        <div>Frame Time: <span id="frame-time">16ms</span></div>
+    </div>
+
+    <div class="controls">
+        <div class="control-item map-status">
+            Map: <span id="map-status">Loading...</span>
+        </div>
+        <div class="control-item fps-display">
+            FPS: <span id="fps">0</span>
+        </div>
+        <div class="control-item quality-control">
+            <button id="quality-toggle" class="quality-btn">Quality: High</button>
+        </div>
+    </div>
+
+    <!-- 左下角事件信息窗口 -->
+    <div class="event-log" id="event-log">
+        <div class="event-header">
+            <div class="event-stats" id="event-stats">
+                <span>Normal Traffic: <span id="normal-count">0</span></span>
+                <span>Active Attacks: <span id="attack-count">0</span></span>
+                <span>Defense Nodes: <span id="defense-count">0</span></span>
+                <span>Live Particles: <span id="particle-count">0</span></span>
+                <span>Max Flows: <span id="max-flows">150</span></span>
+            </div>
+            <button id="view-history-btn" class="history-btn">View All History</button>
+        </div>
+        <!-- 城市搜索输入框 -->
+        <div class="city-search-container">
+            <input type="text" id="city-search" class="city-search-input" placeholder="输入城市名字搜索事件，输入'all'显示所有事件">
+        </div>
+        <div class="event-log-title">Live Events</div>
+        <ul id="event-list"></ul>
+        <button id="close-history-btn" class="close-history-btn">Close</button>
+    </div>
+
+    <!-- Linux模拟终端 -->
+    <div class="terminal" id="terminal">
+        <div class="terminal-header">
+            <span>root@cyberworld:~#</span>
+            <button id="terminal-minimize" class="terminal-minimize-btn">_</button>
+        </div>
+        <div class="terminal-output" id="terminal-output">
+            <div class="terminal-line">Welcome to CyberWorld Defense System v2.1</div>
+            <div class="terminal-line">Phase 1: Global Pulse - ACTIVE</div>
+            <div class="terminal-line">Type './start.sh' to initiate Phase 2 protocol</div>
+            <div class="terminal-line">Type './def.sh' to initiate Phase 3 defense (requires Phase 2)</div>
+            <div class="terminal-line">---</div>
+        </div>
+        <div class="terminal-input-line">
+            <span class="terminal-prompt">root@cyberworld:~# </span>
+            <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false">
+        </div>
+    </div>
+
+    <!-- 黑客工具窗口容器 -->
+    <div class="hacker-tools-container" id="hacker-tools-container">
+        <!-- NMAP 扫描窗口 -->
+        <div class="hacker-tool-window">
+            <div class="hacker-tool-header">NMAP - Network Scanner</div>
+            <div class="hacker-tool-output" id="nmap-output"></div>
+        </div>
+
+        <!-- SQLMap 注入工具窗口 -->
+        <div class="hacker-tool-window">
+            <div class="hacker-tool-header">SQLMap - SQL Injection Tool</div>
+            <div class="hacker-tool-output" id="sqlmap-output"></div>
+        </div>
+
+        <!-- Metasploit 框架窗口 -->
+        <div class="hacker-tool-window">
+            <div class="hacker-tool-header">Metasploit Framework</div>
+            <div class="hacker-tool-output" id="msf-output"></div>
+        </div>
+
+        <!-- 目录爆破工具窗口 -->
+        <div class="hacker-tool-window">
+            <div class="hacker-tool-header">DirBuster - Directory Brute Force</div>
+            <div class="hacker-tool-output" id="dirbuster-output"></div>
+        </div>
+    </div>
+
+    <script src="03.js"></script>
+</body>
+
+</html>
